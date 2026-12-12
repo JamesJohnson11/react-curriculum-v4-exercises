@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
 import { Routes, Route } from 'react-router-dom';
 
 import Header from './components/Header.jsx';
@@ -15,7 +15,7 @@ export default function StudentWork() {
     isLoggedIn: true,
     firstName: 'Avery',
   });
-  const [productsState, setProductsState] = useState(products);
+  const [productsState] = useState(products);
 
   function toggleLogin() {
     setUser((u) => ({ ...u, isLoggedIn: !u.isLoggedIn }));
@@ -49,18 +49,15 @@ export default function StudentWork() {
 
       <main style={{ padding: 12 }}>
         <Routes>
-          <Route
-            path="/lessons/lesson-10"
-            element={<Home products={productsState} />}
-          />
-          <Route path="/lessons/lesson-10/checkout" element={<Checkout />} />
+          <Route path="/" element={<Home products={productsState} />} />
+          <Route path="/checkout" element={<Checkout />} />
           {user.isLoggedIn && (
-            <Route
-              path="/lessons/lesson-10/account"
-              element={<Account user={user} />}
-            />
+            <Route path="/account" element={<Account user={user} />} />
           )}
-          <Route path="/products/:id" element={<ProductDetails />} />
+          <Route
+            path="/products/:id"
+            element={<ProductDetails products={productsState} />}
+          />
           <Route path="*" element={<NotFound />} />
         </Routes>
       </main>
